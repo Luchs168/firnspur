@@ -1,5 +1,5 @@
 /* Offline Speicher von Firnspur */
-const V='firn-v3',APP=V+'-app',RT='firn-kacheln',OFF='firn-offline';let save=false;
+const V='firn-v4',APP=V+'-app',RT='firn-kacheln',OFF='firn-offline';let save=false;
 const CDN='https://cdn.jsdelivr.net/npm/cesium@1.130.0/Build/Cesium/';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(APP).then(c=>c.addAll(['./','manifest.webmanifest','icon-192.png','icon-512.png',CDN+'Cesium.js'])))});
 self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('firn-v')&&k!==APP)await caches.delete(k);await self.clients.claim()})()));
