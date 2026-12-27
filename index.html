@@ -212,7 +212,7 @@ czm_material czm_getMaterial(czm_materialInput m){
  if(snOn>.5&&u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.){vec4 b=texture(snT,u);float v=1.+b.r*(snOn<1.5?399.:99.);bool h=snOn<1.5;
   if(b.r*255.>.4){vec3 k=v<(h?20.:10.)?vec3(.80,1.,.80):v<(h?50.:20.)?vec3(.60,.94,.70):v<(h?80.:30.)?vec3(.33,.74,.62):v<(h?120.:40.)?vec3(.20,.59,.71):v<(h?200.:60.)?vec3(.02,.44,.69):v<(h?300.:80.)?vec3(.02,.31,.55):v<(h?400.:100.)?vec3(.38,.02,.20):vec3(.30,.01,.06);lay(c,a,k,.66);}}
  u=uvr(L,wrect);if(wxOn>.5&&u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.){vec4 b=texture(wxT,u);lay(c,a,b.rgb,.55*ins(u));}
- u=uvr(L,glrect);if(glOn>.5&&u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.){float b=smoothstep(.35,.65,texture(glT,u).a);if(b>.0){vec2 q=vec2(L.x*76500.,L.y*111320.);float w=clamp(dist/600.,2.,30.),l=abs(fract((q.x+q.y)/120.)-.5)*120.;float st=1.-smoothstep(w,w*1.8,l);lay(c,a,mix(vec3(.30,.74,.95),vec3(.05,.52,.80),st*.85),b*(.34+.26*st));}}
+ u=uvr(L,glrect);if(glOn>.5&&u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.){float b=smoothstep(.35,.65,texture(glT,u).a);if(b>.0){vec2 q=vec2(L.x*76500.,L.y*111320.);float w=clamp(length(m.positionToEyeEC)/600.,2.,30.),l=abs(fract((q.x+q.y)/120.)-.5)*120.;float st=1.-smoothstep(w,w*1.8,l);lay(c,a,mix(vec3(.30,.74,.95),vec3(.05,.52,.80),st*.85),b*(.34+.26*st));}}
  u=uvr(L,zrect);if(zOn>.5&&u.x>0.&&u.x<1.&&u.y>0.&&u.y<1.){vec4 b=texture(zT,u);lay(c,a,b.a>0.?b.rgb/b.a:b.rgb,b.a*.6);}
  if(mode>.5&&mode<1.5&&s>=30.)lay(c,a,s<35.?vec3(.99,.86,.08):s<40.?vec3(.97,.52,.08):s<45.?vec3(.88,.16,.14):vec3(.5,.28,.72),op);
  if(mode>1.5&&mode<2.5&&s>=12.){float k=floor(mod(asp+22.5,360.)/45.);vec3 v=k<.5?vec3(.16,.36,.85):k<1.5?vec3(.2,.62,.9):k<2.5?vec3(.25,.78,.62):k<3.5?vec3(.75,.85,.25):k<4.5?vec3(.98,.75,.1):k<5.5?vec3(.96,.5,.15):k<6.5?vec3(.85,.3,.35):vec3(.5,.3,.75);lay(c,a,v,op);}
